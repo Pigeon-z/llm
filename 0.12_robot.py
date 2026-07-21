@@ -349,6 +349,8 @@ def run_tool(tool_call):
 def chat_stream(messages):
     #记录完整的回复
     full_reply = ""
+    max_tool_rounds = 5  # 最多允许5轮工具调用
+    current_round = 0
     
     while True:
         current_round += 1
