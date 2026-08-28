@@ -3,94 +3,6 @@ from dotenv import load_dotenv
 import os
 import tiktoken
 
-#工具函数
-def add(a, b):
-    return a+b
-def multiply(a, b):
-    return a*b
-def get_current_time():
-    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-def get_weather(city):
-    url = f'https://uapis.cn/api/v1/misc/weather?city={city}'
-
-    response = requests.get(url, timeout=10)
-
-    data = response.json()
-
-    province = data["province"]
-    weather = data["weather"]
-    temperature = data["temperature"]
-    humidity = data["humidity"]
-    report_time = data["report_time"]
-
-    return f"{province}{city}当前天气：{weather}，温度{temperature}℃，湿度{humidity}%，发布时间{report_time}"
-
-#工具json
-tools = [
-    {
-        "type":"function",
-        "function":{
-            "name":"add",
-            "description":"计算两个数的和，返回和",
-            "parameters":{
-                "type":"object",
-                "properties":{
-                    "a":{"type":"number", "description":"第一个加数"},
-                    "b":{"type":"number", "description":"第二个加数"}
-                },
-                "required":["a", "b"]
-            }
-        }
-    },
-
-    {
-        "type":"function",
-        "function":{
-            "name":"multiply",
-            "description":"计算两个数的乘积，返回乘积",
-            "parameters":{
-                "type":"object",
-                "properties":{
-                    "a":{"type":"number", "description":"第一个乘数"},
-                    "b":{"type":"number", "description":"第二个乘数"}
-                },
-                "required":["a", "b"]
-            }
-        }
-    },
-
-    {
-        "type":"function",
-        "function":{
-            "name": "get_current_time",
-            "description": "获得当前的日期和时间并返回",
-            "parameters":{
-                "type": "object",
-                "properties":{}
-            },
-            "required":[]
-        }
-    },
-
-    {
-        "type":"function",
-        "function":{
-            "name":"get_weather",
-            "description":"获城市名，返回天气情况",
-            "parameters":{
-                "type":"object",
-                "properties":{
-                    "city":{
-                        "type":"string",
-                        "description":"要查询的城市名称，如北京，上海，深圳"
-                    }
-                },
-                "required":["city"]
-            }
-        }
-        
-    }
-]
 
 load_dotenv()
 
@@ -164,7 +76,7 @@ def chat_stream(messages):
 def main():
     messages = [
         {"role":"system",
-         "content":"你是一个智能问答助手，，回答简洁准确"
+         "content":"你是一个智能问答助手"
         }
     ]
     print("多轮对话机器人启动")

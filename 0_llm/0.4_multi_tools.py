@@ -79,7 +79,7 @@ tools = [
         "type":"function",
         "function":{
             "name":"get_weather",
-            "description":"获城市名，返回天气情况",
+            "description":"获取城市名，返回天气情况",
             "parameters":{
                 "type":"object",
                 "properties":{
